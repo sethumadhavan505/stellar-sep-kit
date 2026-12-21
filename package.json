@@ -1,0 +1,54 @@
+{
+  "name": "@stellar-dove-labs/stellar-sep-kit",
+  "version": "0.1.0",
+  "description": "Zero-bloat, strictly typed TypeScript SDK & local Mock Anchor Server for Stellar Ecosystem Proposals (SEP-1, SEP-10, SEP-24, SEP-38)",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "bin": {
+    "stellar-mock-anchor": "./dist/src/mock/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "mock-anchor": "npm run build && node dist/src/mock/cli.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "stellar",
+    "sep-1",
+    "sep-10",
+    "sep-24",
+    "sep-38",
+    "anchor",
+    "rwa",
+    "sdk",
+    "typescript",
+    "payments"
+  ],
+  "author": "Stellar Dove Labs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stellar-dove-labs/stellar-sep-kit.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

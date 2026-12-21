@@ -1,0 +1,39 @@
+name: Feature / Wave Task
+description: Propose a well-scoped SEP protocol implementation, SDK feature, or Drips Wave sprint task
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Context & Goal
+      description: Which SEP or Anchor integration problem does this solve?
+    validations:
+      required: true
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Estimated Wave Complexity
+      options:
+        - Trivial (100 pts)
+        - Medium (150 pts)
+        - High (200 pts)
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Technical Scope & Affected Modules
+      description: Affected files under src/, tests/, or docs/.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      value: |
+        - [ ] Implemented in strict TypeScript matching official Stellar SEP specification
+        - [ ] Deterministic unit/integration tests cover happy paths and error cases
+        - [ ] `npm run typecheck`, `npm run build`, and `npm test` pass
+    validations:
+      required: true
